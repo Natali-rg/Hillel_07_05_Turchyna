@@ -3,6 +3,8 @@ import requests
 from assertpy import assert_that
 from time import time
 
+from requests.auth import HTTPDigestAuth
+
 
 def test_gorest():
     response = requests.get(url = "https://gorest.co.in/public/v2/users")
@@ -35,7 +37,20 @@ def test_gorest_create_user_post():
     for key in dict_validate.keys():
         assert_that(response_json[key]).is_equal_to(dict_validate[key])
 
+def test_gorest_create_user_post_negative():
+    dict_validate = { "name": "Tenali Ramakrishna", "email": "tenali@example.com", "gender": "male", "status": "active" }
+    response = requests.post(url=f'https://gorest.co.in/public/v2/users',
+                             headers={
+                                 "Authorization": "Bearer 228e13c630a35a91b4d0868ecfb80a6594c995e7bbe3d0c9a9bf479a126b1d3b"},
+                             data=dict_validate)
 
+    #auth = HTTPDigestAuth('username', 'password')
+
+    assert_that(response.status_code, f'wrong status code: {response.status_code}').is_equal_to(422)
+    print(response.url)
+    response_json = response.json()[0]
+    assert response_json['field'] == 'email'
+    assert response_json['message'] == 'has already been taken'
 
 
 
