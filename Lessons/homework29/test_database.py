@@ -33,7 +33,7 @@ def test_insert_student():
 
     with allure.step("Create a new student"):
         session = Session()
-        student = Student(name="Test Student")
+        student = Student(name="test Student")
 
     try:
         with allure.step("Save student to database"):
@@ -43,12 +43,12 @@ def test_insert_student():
         with allure.step("Check that student was created"):
             saved_student = (
                 session.query(Student)
-                .filter_by(name="Test Student")
+                .filter_by(name="test Student")
                 .first()
             )
 
             assert saved_student is not None
-            assert saved_student.name == "Test Student"
+            assert saved_student.name == "test Student"
             assert saved_student.id is not None
 
     finally:
@@ -63,16 +63,16 @@ def test_select_student():
     session = Session()
 
     try:
-        with allure.step("Find Test Student in database"):
+        with allure.step("Find test Student in database"):
             student = (
                 session.query(Student)
-                .filter_by(name="Test Student")
+                .filter_by(name="test Student")
                 .first()
             )
 
         with allure.step("Check selected student"):
             assert student is not None
-            assert student.name == "Test Student"
+            assert student.name == "test Student"
 
     finally:
         session.close()
@@ -86,10 +86,10 @@ def test_update_student():
     session = Session()
 
     try:
-        with allure.step("Find Test Student"):
+        with allure.step("Find test Student"):
             student = (
                 session.query(Student)
-                .filter_by(name="Test Student")
+                .filter_by(name="test Student")
                 .first()
             )
 

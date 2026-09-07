@@ -59,4 +59,4 @@ class TestCarsSearch:
             engines = [car["engine_volume"] for car in cars]
             assert engines == sorted(engines)
 
-        logger.info("Test PASSED\n")
+        logger.info("test PASSED\n")
